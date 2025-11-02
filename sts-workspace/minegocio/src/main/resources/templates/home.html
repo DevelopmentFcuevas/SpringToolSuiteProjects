@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+	<head th:replace="plantillas/layout :: head">
+	</head>
+	<!-- <meta charset="utf-8"> -->
+	<body>
+		<div th:replace="plantillas/layout :: sidebar"></div>
+		<div class="main-panel">	
+			<nav th:replace="plantillas/layout :: nav"></nav>		
+			<footer th:replace="plantillas/layout :: footer"></footer>
+		</div>
+		
+		<th:block th:include="fragments/scripts :: scripts"></th:block>
+	</body>
+</html>

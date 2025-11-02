@@ -1,0 +1,146 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>com.mitocode</groupId>
+  <artifactId>Simple-eclipse-maven-consume</artifactId>
+  <version>0.0.1-SNAPSHOT</version>
+  <name>SimpleEclipseMavenConsume</name>
+  <description>Proyecto ejemplo de eclipse con maven</description>
+  
+  <properties>
+  	<maven.compiler.source>1.8</maven.compiler.source>
+  	<maven.compiler.target>1.8</maven.compiler.target>
+  	<!-- default environment -->
+  	<!-- El "environment", el ambiente por defecto es el que
+  	tiene "environment" a secas(environment.properties).
+  	En este caso aqui definimos que nuestra variable se
+  	va a llamar "<env>", pero puedo poner cualquier otro 
+  	nombre por ejemplo: "<perro>" y al referenciarla tambien
+  	tenemos que llamarla asi.
+  	Una buena practica es utilizar una descripcion muy clara.-->
+  	<env>environment</env>
+  	<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+  </properties>
+  
+  <dependencies>
+  	<dependency>
+  		<groupId>com.mitocode</groupId>
+  		<artifactId>Simple-eclipse-maven</artifactId>
+		<!-- <version>0.0.1-SNAPSHOT </version> -->
+		<!-- <version>0.0.2</version> -->
+		<version>0.0.3</version>
+  	</dependency>
+  </dependencies>
+  
+  <!-- Esta seccion(build) indica como se va a generar el empaquetado
+  de este proyecto. -->
+  <build>
+  	
+  	<plugins>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-site-plugin</artifactId>
+        <version>3.7.1</version>
+      </plugin>
+    </plugins>
+    
+  	<filters>
+  		<!-- En esta seccion(<filter>), al momento de hacer la compilacion, en
+  		este caso estamos considerando el archivo: environment.properties
+  		de acuerdo a la variable "${env}" <env></env>
+  		 -->
+  		<filter>src/main/resources/${env}.properties</filter>
+  	</filters>
+  	<defaultGoal>install</defaultGoal>
+  	
+  	<!-- En esta seccion(<resources>), vamos a considerar cualquier
+  	otro archivo "properties" o xml adicional a los que ya hemos
+  	definido. -->
+  	<resources>
+  		<resource>
+  			<directory>src/main/resources</directory>
+  			<filtering>true</filtering>
+  			<includes>
+  				<include>*.properties</include>
+  				<include>*.xml</include>
+  			</includes>
+  		</resource>
+  	</resources>
+  	
+  	<!-- En esta seccion(<finalName>), indicamos el nombre del compilado -->
+  	<finalName>Simple-eclipse-maven-consume</finalName>
+  </build>
+  
+  <!-- Seccion profiles -->
+  <profiles>
+  	
+  	<!-- En esta seccion(<profile>), se define un perfil, de acuerdo
+  	a la necesidad, en este caso este profile representa el perfil
+  	de Calidad(QA) -->
+  	<profile>
+  		<!-- En esta seccion(<id>), se indica el identificador. -->
+  		<id>qa</id>
+  		
+  		<!-- En esta seccion(<properties>), estamos poblando la variable
+  		"${env}", y la estoy llamando "environment.qa" para hacer
+  		referencia al archivo: environment.qa.properties -->
+  		<properties>
+  			<env>environment.qa</env>
+  			<!-- <perro>environment.qa</perro> -->
+  		</properties>
+  		<build>
+  			<plugins>
+  				<plugin>
+  					<groupId>org.apache.maven.plugins</groupId>
+  					<artifactId>maven-antrun-plugin</artifactId>
+  					<version>1.1</version>
+  					<executions>
+  						<execution>
+  							<phase>test</phase>
+  							<goals>
+  								<goal>run</goal>
+  							</goals>
+  							<configuration>
+  								<tasks>
+  									<echo>*** Usando environment.qa.properties ***</echo>
+  								</tasks>
+  							</configuration>
+  						</execution>
+  					</executions>
+  				</plugin>
+  			</plugins>
+  		</build>
+  	</profile>
+  	
+  	<!-- Perfil de Produccion -->
+  	<profile>
+  		<id>prod</id>
+  		<properties>
+  			<env>environment.prod</env>
+  		</properties>
+  		<build>
+  			<plugins>
+  				<plugin>
+  					<groupId>org.apache.maven.plugins</groupId>
+  					<artifactId>maven-antrun-plugin</artifactId>
+  					<version>1.1</version>
+  					<executions>
+  						<execution>
+  							<phase>test</phase>
+  							<goals>
+  								<goal>run</goal>
+  							</goals>
+  							<configuration>
+  								<tasks>
+  									<echo>*** Usando environment.prod.properties ***</echo>
+  								</tasks>
+  							</configuration>
+  						</execution>
+  					</executions>
+  				</plugin>
+  			</plugins>
+  		</build>
+  	</profile>
+  	
+  </profiles>
+  
+</project>

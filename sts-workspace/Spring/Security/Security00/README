@@ -1,0 +1,8 @@
+Probar en la url:
+localhost:8080
+
+Usuario: user
+password: db66bbc3-6b0a-4870-a521-c11addafc644
+
+Se debe ejecutar como aplicacion Spring boot y en la consola se
+genera automaticamente el password.

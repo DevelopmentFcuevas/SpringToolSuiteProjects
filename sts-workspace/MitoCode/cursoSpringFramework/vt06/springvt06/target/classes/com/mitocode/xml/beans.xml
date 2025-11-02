@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<beans xmlns = "http://www.springframework.org/schema/beans"
+   xmlns:xsi = "http://www.w3.org/2001/XMLSchema-instance"
+   xsi:schemaLocation = "http://www.springframework.org/schema/beans
+   http://www.springframework.org/schema/beans/spring-beans-3.0.xsd">
+   
+   
+   <!-- <bean id = "mundo" class = "com.mitocode.beans.Mundo">
+      <property name="saludo" value="Hola Mundo!"></property>
+   </bean> -->
+   
+   <bean id = "persona" class = "com.mitocode.beans.Persona">
+   
+   	  <!-- prueba1 -->
+   	  <!-- spring inteligentemente sabe con que valor asociar -->
+      <!-- <constructor-arg value="1"></constructor-arg>
+      <constructor-arg value="Jaime"></constructor-arg>
+      <constructor-arg value="MitoCode"></constructor-arg> -->
+      
+      <!-- prueba2 -->
+      <!-- si queremos usar solamente el constructor que se le proporciona el 
+      id,solo eliminamos los dos parametros -->
+      <!--  <constructor-arg value="1"></constructor-arg> -->
+     
+      <!-- prueba3 -->
+      <!-- hacer diferencia para que entre al constructor que deseamos, para ello 
+      indicamos el tipo de dato -->
+      <!-- <constructor-arg type="int" value="1"></constructor-arg> -->
+      
+      <!-- prueba4 -->
+      <!-- llama al constructor que se le pasa string -->
+      <!-- <constructor-arg type="String" value="1"></constructor-arg> -->
+     
+      <!-- prueba4 -->
+      <!-- llama al constructor que se le pasa string -->
+      <!-- <constructor-arg type="String" value="MitoCode"></constructor-arg> -->
+     
+     
+      <!-- prueba5 -->
+      <!-- registrando el valor en una posicion en particular, usamos la propiedad "index" -->
+      <constructor-arg index="0" value="1"></constructor-arg>
+      <constructor-arg index="2" value="MitoCode"></constructor-arg>
+      <constructor-arg index="1" value="Jaime"></constructor-arg>
+      
+   </bean>
+   
+</beans>

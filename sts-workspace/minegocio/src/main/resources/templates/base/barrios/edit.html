@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="plantillas/plantilla_cuerpo :: head">
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
+<link rel="stylesheet" href="https://ajax.googleapis.com/ajax/libs/jqueryui/1.12.1/themes/smoothness/jquery-ui.css">
+<script src="https://ajax.googleapis.com/ajax/libs/jqueryui/1.12.1/jquery-ui.min.js"></script>
+<script th:inline="javascript">
+	var real_data = /*[[${ciudades}]]*/'noValue';
+    $(document).ready(function() {
+        $("#nameInput").autocomplete({
+            minLength : 1,
+            source : real_data,
+            select : function(e, ui) {
+                $("#nameOutput").text('You have selected : ' + ui.item.value);
+                return ui.item.value;
+            }
+        })
+    });
+</script>
+</head>
+<meta charset="utf-8">
+<body>
+	<div th:replace="plantillas/plantilla_cuerpo :: sidebar"></div>
+	<div th:insert="plantillas/plantilla_cuerpo :: main-panel (modulo=${modulo})"></div>
+
+	<div class="main-panel">
+		<div class="container-fluid">
+			<div class="row">
+				<div class="col-md-12">
+					<div class="panel">
+						<div class="panel-header panel-header-info" style="background-color: #00BCD4">
+							<div th:insert="plantillas/plantilla_cuerpo :: titulo-cuerpo (titulo_cuerpo=${titulo_cuerpo})"></div>
+						</div>
+					</div>
+					<div class="container">
+						<div class="row">
+							<div class="col-md-8">
+								<div class="card">
+									<div class="card-body">
+										<form th:action="@{/base/barrios/{id}(id=*{id})}" th:method="put" th:object="${barrio}">
+											<input id="paisIdEdit" name="paisIdEdit" type="hidden" th:value="${barrio.ciudad.departamento.pais.id}">
+											<input id="departamentoIdEdit" name="departamentoIdEdit" type="hidden" th:value="${barrio.ciudad.departamento.id}">
+											<input id="ciudadIdEdit" name="ciudadIdEdit" type="hidden" th:value="${barrio.ciudad.id}">
+											<div class="row">
+												<div class="col-md-12">
+													<div class="form-group">
+														<label class="bmd-label-floating">#Id</label>
+														<input class="form-control" readonly type="number" th:field="*{id}" />
+													</div>
+												</div>
+											</div>
+											<div class="row">
+												<div class="col-md-12">
+													<div class="form-group">
+														<label class="bmd-label-floating">Pa&iacute;s</label>
+														<select id="listaPaisesEdit" name="listaPaisesEdit" class="form-control">
+        													<!-- Las opciones se cargan dinamicamente desde JQuery -->
+    													</select>
+													</div>
+												</div>
+											</div>
+											<div class="row">
+												<div class="col-md-12">
+													<div class="form-group">
+														<label class="bmd-label-floating">Departamento</label>
+														<select id="listaDepartamentosEdit" name="listaDepartamentosEdit" class="form-control">
+        													<!-- Las opciones se cargan dinamicamente desde JQuery -->
+    													</select>
+													</div>
+												</div>
+											</div>
+											<div class="row">
+												<div class="col-md-12">
+													<div class="form-group">
+														<label class="bmd-label-floating">Ciudad</label>
+														<select id="listaCiudadesEdit" name="ciudad" class="form-control">
+        													<!-- Las opciones se cargan dinamicamente desde JQuery -->
+    													</select>
+													</div>
+												</div>
+											</div>
+											<div class="row">
+												<div class="col-md-12">
+													<div class="form-group">
+														<label class="bmd-label-floating">Barrio</label>
+														<input class="form-control" type="text" th:field="*{nombre}" />
+													</div>
+												</div>
+											</div>
+											
+											<div class="row">
+												<div class="col-md-12">
+													<div class="form-group">
+														<label class="control-label">Activo</label> 
+														<input class="form-control" type="checkbox" th:field="*{activo}" />
+													</div>
+												</div>
+											</div>
+											<div class="row">
+												<div class="col-md-12">
+													<div class="form-group">
+														<label>Acerca de</label>
+														<div class="form-group">
+															<label class="bmd-label-floating">
+																Registro de Barrios necesario para la tabla de Barrios.
+															</label>
+														</div>
+													</div>
+												</div>
+											</div>
+											<div class="pull-right">
+												<button class="btn btn-default" type="submit">
+													<span class="icon text-white-50"><i class="fas fa-save"></i></span>
+													<span class="text"> Guardar</span>
+												</button>
+												<a class="btn btn-link" href="/base/barrios">Volver</a>
+											</div>
+											<div class="clearfix"></div>
+										</form>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+	<!-- <footer th:replace="plantillas/plantilla_cuerpo :: footer"></footer> -->
+
+	<script>
+		// The host name and protocol
+	 	var host = window.location.protocol + "//" + window.location.host; //http://localhost:8090
+	 	
+		$(document).ready(function() {
+			
+			function initializeSelects() {
+				var paisId;
+				var departamentoId;
+				var ciudadId;
+				
+				paisId = $('input#paisIdEdit').val();
+				departamentoId = $('input#departamentoIdEdit').val();
+				ciudadId = $('input#ciudadIdEdit').val();
+				
+				
+	  			$.getJSON(host+"/base/ciudades/paisesEdit", {
+						ajax : 'true'
+					}, function(data) {
+						var html = '<option value="">--Seleccione Pa&iacute;s--</option>';
+						var len = data.length;
+						for ( var i = 0; i < len; i++) {
+							if(data[i].id == paisId) {
+								html += '<option value="' + data[i].id + '" selected>' + data[i].nombre + '</option>';
+							} else {
+								html += '<option value="' + data[i].id + '">' + data[i].nombre + '</option>';
+							}
+						}
+						$('#listaPaisesEdit').html(html);
+					}
+				);
+				
+	  			
+	  			//Carga la lista de Departamentos filtrados por Pais 
+				$.getJSON(host+"/base/ciudades/departamentosPais", {
+						paisId : paisId,
+						ajax : 'true'
+					}, function(data) {
+						console.log("entro aka");
+						var html2 = '<option value="">--Seleccione Departamento--</option>';
+						var len = data.length;
+						for ( var i = 0; i < len; i++) {
+							if(data[i].id == departamentoId) {
+								html2 += '<option value="' + data[i].id + '" selected>' + data[i].nombre + '</option>';
+							} else {
+								html2 += '<option value="' + data[i].id + '">' + data[i].nombre + '</option>';
+							}
+						}
+						console.log("html2"+html2);
+						$('#listaDepartamentosEdit').html(html2);
+					}
+				);
+				
+				
+				$.getJSON(host+"/base/ciudades/ciudadesDepartamento", {
+						departamentoId : departamentoId,
+						ajax : 'true'
+					}, function(data) {
+						var html3 = '<option value="">--Seleccione Ciudad--</option>';
+						var len = data.length;
+						for ( var i = 0; i < len; i++) {
+							if(data[i].id == ciudadId) {
+								html3 += '<option value="' + data[i].id + '" selected>' + data[i].nombre + '</option>';
+							} else {
+								html3 += '<option value="' + data[i].id + '">' + data[i].nombre + '</option>';
+							}
+						}
+						$('#listaCiudadesEdit').html(html3);
+					}
+				);
+				
+			}
+			
+			
+			//Al cargar la vista de Edicion, crear e inicializar los select-option para Paises, Departamentos y Ciudades
+			initializeSelects();
+			
+			
+			//Carga la lista de Departamentos filtrado por Pais
+	        $('#listaPaisesEdit').change(function() {
+				$.getJSON(host+"/base/ciudades/departamentosPais", {
+						paisId : $(this).val(),
+						ajax : 'true'
+					}, function(data) {
+						var html = '<option value="">--Seleccione Departamento--</option>';
+						var len = data.length;
+						for ( var i = 0; i < len; i++) {
+							html += '<option value="' + data[i].id + '">' + data[i].nombre + '</option>';
+						}
+					
+						$('#listaDepartamentosEdit').html(html);
+					}
+				);
+			});
+			
+	      	//Carga la lista de Ciudades filtrado por Departamento
+	        $('#listaDepartamentosEdit').change(function() {
+				$.getJSON(host+"/base/ciudades/ciudadesDepartamento", {
+						departamentoId : $(this).val(),
+						ajax : 'true'
+					}, function(data) {
+						var html = '<option value="">--Seleccione Ciudad--</option>';
+						var len = data.length;
+						for ( var i = 0; i < len; i++) {
+							html += '<option value="' + data[i].id + '">' + data[i].nombre + '</option>';
+						}
+					
+						$('#listaCiudadesEdit').html(html);
+					}
+				);
+			});
+			
+	    });
+	</script>
+	
+</body>
+</html>

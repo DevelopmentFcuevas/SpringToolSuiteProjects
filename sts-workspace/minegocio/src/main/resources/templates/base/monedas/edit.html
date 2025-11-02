@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="plantillas/plantilla_cuerpo :: head">
+</head>
+<meta charset="utf-8">
+<body>
+	<div th:replace="plantillas/plantilla_cuerpo :: sidebar"></div>
+	<div th:insert="plantillas/plantilla_cuerpo :: main-panel (modulo=${modulo})"></div>
+
+	<div class="main-panel">
+		<div class="container-fluid">
+			<div class="row">
+				<div class="col-md-12">
+					<div class="panel">
+						<div class="panel-header panel-header-info" style="background-color: #00BCD4">
+							<div th:insert="plantillas/plantilla_cuerpo :: titulo-cuerpo (titulo_cuerpo=${titulo_cuerpo})"></div>
+						</div>
+					</div>
+					<div class="container">
+						<div class="row">
+							<div class="col-md-8">
+								<div class="card">
+									<div class="card-body">
+										<form th:action="@{/base/monedas/{id}(id=*{id})}" th:method="put" th:object="${moneda}">
+											<input id="paisIdEdit" name="paisIdEdit" type="hidden" th:value="${moneda.pais.id}">
+											<div class="row">
+												<div class="col-md-12">
+													<div class="form-group">
+														<label class="bmd-label-floating">#Id</label>
+														<input class="form-control" readonly type="number" th:field="*{id}" />
+													</div>
+												</div>
+											</div>
+											<div class="row">
+												<div class="col-md-12">
+													<div class="form-group">
+														<label class="bmd-label-floating">Pa&iacute;s</label>
+														<select id="listaPaisesEdit" name="pais" class="form-control">
+        													<!-- Las opciones se cargan dinamicamente desde JQuery -->
+    													</select>
+													</div>
+												</div>
+											</div>
+											<div class="row">
+												<div class="col-md-12">
+													<div class="form-group">
+														<label class="bmd-label-floating">S&iacute;mbolo</label>
+														<input class="form-control" type="text" th:field="*{simbolo}" />
+													</div>
+												</div>
+											</div>
+											<div class="row">
+												<div class="col-md-12">
+													<div class="form-group">
+														<label class="control-label">Base</label> 
+														<input class="form-control" type="checkbox" th:field="*{base}" />
+													</div>
+												</div>
+											</div>
+											<div class="row">
+												<div class="col-md-12">
+													<div class="form-group">
+														<label class="control-label">Activo</label> 
+														<input class="form-control" type="checkbox" th:field="*{activo}" />
+													</div>
+												</div>
+											</div>
+											<div class="row">
+												<div class="col-md-12">
+													<div class="form-group">
+														<label>Acerca de</label>
+														<div class="form-group">
+															<label class="bmd-label-floating">
+																Registro de Monedas necesario para la tabla de Monedas.
+															</label>
+														</div>
+													</div>
+												</div>
+											</div>
+											<div class="pull-right">
+												<button class="btn btn-default" type="submit">
+													<span class="icon text-white-50"><i class="fas fa-save"></i></span>
+													<span class="text"> Guardar</span>
+												</button>
+												<a class="btn btn-link" href="/base/monedas">Volver</a>
+											</div>
+											<div class="clearfix"></div>
+										</form>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+	<!-- <footer th:replace="plantillas/plantilla_cuerpo :: footer"></footer> -->
+	
+	<script>
+		// The host name and protocol
+	 	var host = window.location.protocol + "//" + window.location.host; //http://localhost:8090
+	 	
+		$(document).ready(function() {
+			var paisId;
+			
+			paisId = $('input#paisIdEdit').val();
+				
+  			$.getJSON(host+"/base/ciudades/paisesEdit", {
+					ajax : 'true'
+				}, function(data) {
+					var html = '<option value="">--Seleccione Pa&iacute;s--</option>';
+					var len = data.length;
+					for ( var i = 0; i < len; i++) {
+						if(data[i].id == paisId) {
+							html += '<option value="' + data[i].id + '" selected>' + data[i].nombre + '</option>';
+						} else {
+							html += '<option value="' + data[i].id + '">' + data[i].nombre + '</option>';
+						}
+					}
+					$('#listaPaisesEdit').html(html);
+				}
+			);
+  			
+	    });
+	</script>
+	
+</body>
+</html>
+

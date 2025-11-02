@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<beans xmlns = "http://www.springframework.org/schema/beans"
+   xmlns:xsi = "http://www.w3.org/2001/XMLSchema-instance"
+   xsi:schemaLocation = "http://www.springframework.org/schema/beans
+   http://www.springframework.org/schema/beans/spring-beans-3.0.xsd">
+   
+   
+   <!-- Aqui es donde nosotros vamos a registrar el objeto "Mundo" en el
+   contenedor para poder invocarlo a medida que lo usemos en nuestra aplicacion  -->
+   <bean id = "mundo" class = "com.mitocode.beans.Mundo">
+      <property name="saludo" value="Hola Mundo!"></property>
+   </bean>
+</beans>
